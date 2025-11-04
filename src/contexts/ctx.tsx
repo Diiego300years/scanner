@@ -5,7 +5,7 @@ import {
   useState,
   useEffect,
 } from "react";
-import { useStorageState } from "./useStorageState";
+import { useStorageState } from "@/src/hooks/useStorageState";
 
 interface AuthContextType {
   signIn: (email: string, password: string) => Promise<void>;

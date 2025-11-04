@@ -10,7 +10,7 @@ import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
 import { useColorScheme } from "@/src/components/useColorScheme";
-import { SessionProvider, useSession } from "./ctx";
+import { SessionProvider, useSession } from "../contexts/ctx";
 
 export { ErrorBoundary } from "expo-router";
 
@@ -68,7 +68,9 @@ function RootLayoutNav() {
         <Stack.Protected guard={!!session}>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen name="modal" options={{ presentation: "modal" }} />
-          <Stack.Screen name="details" options={{ headerShown: false }} />
+          {/* NOWA LINIA - dodaj slot_try */}
+          <Stack.Screen name="(details)" options={{ headerShown: false }} />
+          <Stack.Screen name="slot_try" options={{ headerShown: false }} />
         </Stack.Protected>
 
         {/* Public Routes - dostępne tylko dla niezalogowanych */}

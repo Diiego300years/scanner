@@ -15,8 +15,12 @@ export default function TabOneScreen() {
         darkColor="rgba(255,255,255,0.1)"
       />
       <Button
-        title="Przejdź do Details (Stack)"
-        onPress={() => router.push("/details")}
+        title="Przejdź do Details"
+        onPress={() => router.push("/(details)")}
+      />
+      <Button
+        title="Przejdź do slot_try (Slot)"
+        onPress={() => router.push("./slot_try")}
       />
       <EditScreenInfo path="app/(tabs)/index.tsx" />
     </View>

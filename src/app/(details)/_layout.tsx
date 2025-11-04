@@ -8,18 +8,12 @@ export default function DetailsLayout() {
   return (
     <Stack
       screenOptions={{
-        headerStyle: {
-          backgroundColor: Colors[colorScheme ?? "light"].background,
-        },
-        headerTintColor: Colors[colorScheme ?? "light"].text,
+        headerTintColor: Colors[colorScheme ?? "light"].tint,
+        headerShown: true,
       }}
     >
-      <Stack.Screen
-        name="index"
-        options={{
-          title: "Details",
-        }}
-      />
+      <Stack.Screen name="index" options={{ title: "Details List" }} />
+      <Stack.Screen name="[id]" options={{ title: "Detail" }} />
     </Stack>
   );
 }

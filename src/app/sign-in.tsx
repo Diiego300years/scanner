@@ -8,7 +8,7 @@ import {
   StyleSheet,
   Alert,
 } from "react-native";
-import { useSession } from "./ctx";
+import { useSession } from "../contexts/ctx";
 
 export default function SignIn() {
   const { signIn } = useSession();
