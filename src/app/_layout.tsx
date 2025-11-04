@@ -8,17 +8,13 @@ import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
-// import "react-native-reanimated";
 
 import { useColorScheme } from "@/src/components/useColorScheme";
+import { SessionProvider, useSession } from "./ctx";
 
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from "expo-router";
+export { ErrorBoundary } from "expo-router";
 
 export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
   initialRouteName: "(tabs)",
 };
 
@@ -26,38 +22,59 @@ export const unstable_settings = {
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     SpaceMono: require("@/src/assets/fonts/SpaceMono-Regular.ttf"),
     ...FontAwesome.font,
   });
 
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
+  // Wyrzuć błąd jeśli załadowanie fontów się nie powiodło
   useEffect(() => {
-    if (error) throw error;
-  }, [error]);
+    if (fontError) throw fontError;
+  }, [fontError]);
 
+  // Ukryj splash screen dopiero po załadowaniu fontów
   useEffect(() => {
-    if (loaded) {
+    if (fontsLoaded) {
       SplashScreen.hideAsync();
     }
-  }, [loaded]);
+  }, [fontsLoaded]);
 
-  if (!loaded) {
+  // Czekaj na załadowanie fontów
+  if (!fontsLoaded) {
     return null;
   }
 
-  return <RootLayoutNav />;
+  // Dopiero teraz opakowuj w SessionProvider i renderuj RootLayoutNav
+  return (
+    <SessionProvider>
+      <RootLayoutNav />
+    </SessionProvider>
+  );
 }
 
 function RootLayoutNav() {
   const colorScheme = useColorScheme();
+  const { session, isLoading } = useSession();
+
+  // Czekaj na załadowanie stanu autentykacji (ale splash screen już jest ukryty)
+  if (isLoading) {
+    return null;
+  }
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
       <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: "modal" }} />
-        <Stack.Screen name="details" options={{ headerShown: false }} />
+        {/* Protected Routes - dostępne tylko dla zalogowanych */}
+        <Stack.Protected guard={!!session}>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="modal" options={{ presentation: "modal" }} />
+          <Stack.Screen name="details" options={{ headerShown: false }} />
+        </Stack.Protected>
+
+        {/* Public Routes - dostępne tylko dla niezalogowanych */}
+        <Stack.Protected guard={!session}>
+          <Stack.Screen name="sign-in" options={{ title: "Zaloguj się" }} />
+        </Stack.Protected>
       </Stack>
     </ThemeProvider>
   );
