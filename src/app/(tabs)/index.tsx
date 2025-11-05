@@ -22,6 +22,10 @@ export default function TabOneScreen() {
         title="Przejdź do slot_try (Slot)"
         onPress={() => router.push("./slot_try")}
       />
+      <Button
+        title="Przejdź do drawer (Drawer)"
+        onPress={() => router.push("/(drawer)")}
+      />
       <EditScreenInfo path="app/(tabs)/index.tsx" />
     </View>
   );

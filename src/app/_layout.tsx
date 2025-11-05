@@ -71,6 +71,7 @@ function RootLayoutNav() {
           {/* NOWA LINIA - dodaj slot_try */}
           <Stack.Screen name="(details)" options={{ headerShown: false }} />
           <Stack.Screen name="slot_try" options={{ headerShown: false }} />
+          <Stack.Screen name="(drawer)" options={{ headerShown: false }} />
         </Stack.Protected>
 
         {/* Public Routes - dostępne tylko dla niezalogowanych */}
